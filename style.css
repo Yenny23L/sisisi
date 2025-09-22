@@ -1,0 +1,123 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(to top, #00BFFF, #1E90FF);
+    overflow: hidden;
+}
+
+.sunflower-container {
+    position: relative;
+    width: 200px;
+    height: 350px;
+}
+
+/* Estado inicial: todos los elementos arriba y transparentes */
+.sunflower-stem, .sunflower-head, .sunflower-leaf, .petal {
+    position: absolute;
+    opacity: 0;
+    transform: translateY(-400px); /* Empiezan muy arriba */
+}
+
+/* Tallo */
+.sunflower-stem {
+    width: 15px;
+    height: 300px;
+    background-color: #556B2F; /* Verde sólido para simplificar */
+    left: 50%;
+    bottom: 0;
+    margin-left: -7.5px;
+    animation: dropIn 1s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+/* Hojas - Simplificadas a 2 y posicionadas como en el dibujo */
+.sunflower-leaf {
+    width: 60px;
+    height: 30px;
+    background-color: #6B8E23; /* Verde sólido para simplificar */
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    bottom: 120px;
+}
+
+.leaf-left {
+    left: calc(50% - 67.5px); /* Ajuste: para que el borde derecho se alinee con el tallo */
+    transform-origin: 100% 50%;
+    animation: dropAndRotateLeft 1s ease-out forwards;
+    animation-delay: 1.5s;
+}
+
+.leaf-right {
+    left: calc(50% + 7.5px); /* Ajuste: para que el borde izquierdo se alinee con el tallo */
+    transform-origin: 0% 50%;
+    animation: dropAndRotateRight 1s ease-out forwards;
+    animation-delay: 2s;
+}
+
+/* Cabeza del girasol */
+.sunflower-head {
+    width: 100px;
+    height: 100px;
+    top: 50px; /* Posición vertical sobre el tallo */
+    left: 50%;
+    margin-left: -50px; /* Centrar la cabeza */
+    animation: dropIn 1s ease-out forwards;
+    animation-delay: 2.5s;
+}
+
+/* Centro de la flor */
+.sunflower-center {
+    width: 100%;
+    height: 100%;
+    background-color: #FFD700; /* Color amarillo de la yema */
+    border-radius: 50%;
+}
+
+/* Pétalos - Rodeando el centro, con el aspecto de la imagen */
+.petal {
+    width: 50px;
+    height: 25px;
+    background-color: #FFD700;
+    border-radius: 50%;
+    position: absolute;
+    top: 25px; /* Ajuste: el borde superior del pétalo está en la mitad de la altura del centro */
+    left: 25px; /* Ajuste: el borde izquierdo del pétalo está en la mitad del ancho del centro */
+    transform-origin: 25px 25px; /* Punto de rotación en el centro de la cabeza */
+    animation: rotateAndAppear 1s ease-out forwards;
+    animation-delay: 2.7s;
+}
+
+/* Animaciones */
+@keyframes dropIn {
+    0% { transform: translateY(-400px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes dropAndRotateLeft {
+    0% { transform: translateY(-400px) rotate(0deg); opacity: 0; }
+    100% { transform: translateY(0) rotate(30deg); opacity: 1; }
+}
+
+@keyframes dropAndRotateRight {
+    0% { transform: translateY(-400px) rotate(0deg); opacity: 0; }
+    100% { transform: translateY(0) rotate(-30deg); opacity: 1; }
+}
+
+@keyframes rotateAndAppear {
+    0% { transform: rotate(0deg); opacity: 0; }
+    100% { transform: rotate(var(--petal-rotation)); opacity: 1; }
+}
+
+/* Retrasos y rotaciones para cada pétalo */
+.petal1 { --petal-rotation: 0deg; animation-delay: 2.7s; }
+.petal2 { --petal-rotation: 36deg; animation-delay: 2.8s; }
+.petal3 { --petal-rotation: 72deg; animation-delay: 2.9s; }
+.petal4 { --petal-rotation: 108deg; animation-delay: 3s; }
+.petal5 { --petal-rotation: 144deg; animation-delay: 3.1s; }
+.petal6 { --petal-rotation: 180deg; animation-delay: 3.2s; }
+.petal7 { --petal-rotation: 216deg; animation-delay: 3.3s; }
+.petal8 { --petal-rotation: 252deg; animation-delay: 3.4s; }
+.petal9 { --petal-rotation: 288deg; animation-delay: 3.5s; }
+.petal10 { --petal-rotation: 324deg; animation-delay: 3.6s; }

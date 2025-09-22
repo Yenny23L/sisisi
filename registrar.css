@@ -1,0 +1,143 @@
+/* Reiniciar estilos para consistencia */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'poppins', sans-serif;
+}
+
+body, html {
+	height: 100%;
+}
+
+section {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	width: 100%;
+	background: url('fondo-registrar.JPG') no-repeat center center;
+	background-size: cover;
+}
+
+.form-box {
+	position: relative;
+	width: 90%;
+	max-width: 400px;
+	height: auto;
+	padding: 30px;
+	background: transparent;
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	border-radius: 20px;
+	backdrop-filter: blur(15px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+h2 {
+	font-size: 2em;
+	color: #fff;
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.inputbox {
+	position: relative;
+	margin-bottom: 30px;
+	width: 100%;
+	border-bottom: 2px solid #fff;
+}
+
+.inputbox input {
+	width: 100%;
+	height: 50px;
+	background: transparent;
+	border: none;
+	outline: none;
+	font-size: 1em;
+	padding: 0 35px 0 5px;
+	color: #fff;
+}
+
+.inputbox label {
+	position: absolute;
+	top: 50%;
+	left: 5px;
+	transform: translateY(-50%);
+	color: #fff;
+	font-size: 1em;
+	pointer-events: none;
+	transition: .5s;
+}
+
+.inputbox ion-icon {
+	position: absolute;
+	right: 8px;
+	color: #fff;
+	font-size: 1.2em;
+	top: 15px;
+}
+
+input:focus ~ label,
+input:valid ~ label {
+	top: -5px;
+	font-size: 0.8em;
+}
+
+button {
+	width: 100%;
+	height: 40px;
+	border-radius: 40px;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	font-size: 1em;
+	font-weight: 600;
+	margin-top: 20px;
+}
+
+/* Media query para pantallas más pequeñas (ej. teléfonos) */
+@media (max-width: 600px) {
+	.form-box {
+		width: 95%;
+		padding: 20px;
+	}
+
+	h2 {
+		font-size: 1.8em;
+		margin-bottom: 15px;
+	}
+
+	.inputbox {
+		margin-bottom: 25px;
+	}
+
+	.inputbox input {
+		height: 45px;
+		font-size: 0.9em;
+	}
+
+	.inputbox label {
+		font-size: 0.9em;
+	}
+
+	.inputbox ion-icon {
+		font-size: 1.1em;
+		top: 13px;
+	}
+
+	button {
+		height: 35px;
+		font-size: 0.9em;
+		margin-top: 15px;
+	}
+}
+
+/* Media query para pantallas medianas (ej. tablets) */
+@media (min-width: 601px) and (max-width: 900px) {
+	.form-box {
+		width: 70%;
+	}
+}
